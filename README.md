@@ -1,5 +1,8 @@
 # backend-flight-recorder
 
+[![CI](https://github.com/KakitLee/backend-flight-recorder/actions/workflows/ci.yml/badge.svg)](https://github.com/KakitLee/backend-flight-recorder/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/backend-flight-recorder)](https://www.npmjs.com/package/backend-flight-recorder)
+
 `backend-flight-recorder` captures request-scoped backend activity and turns it into an LLM-ready debugging bundle.
 
 The package is built for the workflow where a developer, QA system, e2e test, or AI agent reproduces a bug while recording:
@@ -87,6 +90,43 @@ app.post("/api/orders", async (req, res) => {
 });
 ```
 
+## Targeted recording helpers
+
+Most teams do not want to record every request. The package exports composable helpers so you can target a route, actor, or debug header without writing the filter plumbing yourself.
+
+```ts
+import {
+  allRecordFilters,
+  createFlightRecorder,
+  matchActorIds,
+  matchHeader,
+  matchRoutes
+} from "backend-flight-recorder";
+
+const recorder = createFlightRecorder({
+  shouldRecord: allRecordFilters(
+    matchRoutes([/^\/api\//], { methods: ["POST", "PATCH", "DELETE"] }),
+    matchHeader("x-debug-session", ["on"])
+  )
+});
+
+const userScopedRecorder = createFlightRecorder({
+  shouldRecord: allRecordFilters(
+    matchRoutes(["/api/orders"]),
+    matchActorIds(["user_42"])
+  )
+});
+```
+
+Available helpers:
+
+- `matchRoutes(routes, { methods })`
+- `matchActorIds(actorIds)`
+- `matchHeader(headerName, expectedValues?)`
+- `allRecordFilters(...filters)`
+- `anyRecordFilter(...filters)`
+- `notRecordFilter(filter)`
+
 ## LLM-ready output
 
 Each completed record includes:
@@ -149,6 +189,17 @@ Prisma middleware that:
 - records write operations such as `create`, `update`, `upsert`, and `delete`
 - optionally captures a `before` snapshot for `where`-addressable mutations
 - appends the mutation to the active request timeline
+
+## Example app
+
+A minimal example lives at [examples/express-prisma.ts](/Users/jiajiel1/Work/backend-flight-recorder/examples/express-prisma.ts). It shows:
+
+- Express integration
+- Prisma mutation attribution
+- PostgreSQL-backed storage
+- route and header-based recording activation
+
+The example is illustrative and is not included in the published runtime exports.
 
 ## Current MVP boundaries
 

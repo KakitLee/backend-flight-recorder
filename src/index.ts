@@ -1,4 +1,12 @@
 export { createFlightRecorder, FlightRecorder } from "./core/recorder.js";
+export {
+  allRecordFilters,
+  anyRecordFilter,
+  matchActorIds,
+  matchHeader,
+  matchRoutes,
+  notRecordFilter,
+} from "./core/filters.js";
 export type {
   CapturedRequest,
   CapturedResponse,

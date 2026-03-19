@@ -1,0 +1,76 @@
+{
+  "name": "backend-flight-recorder",
+  "version": "0.1.0",
+  "description": "Request-scoped backend flight recorder for Express and Prisma with LLM-ready debugging exports.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./express": {
+      "types": "./dist/express.d.ts",
+      "import": "./dist/express.js"
+    },
+    "./prisma": {
+      "types": "./dist/prisma.d.ts",
+      "import": "./dist/prisma.js"
+    },
+    "./sql": {
+      "types": "./dist/sql.d.ts",
+      "import": "./dist/sql.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "audit",
+    "debugging",
+    "express",
+    "flight-recorder",
+    "llm",
+    "logging",
+    "prisma"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KakitLee/backend-flight-recorder.git"
+  },
+  "homepage": "https://github.com/KakitLee/backend-flight-recorder#readme",
+  "bugs": {
+    "url": "https://github.com/KakitLee/backend-flight-recorder/issues"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm test",
+    "test": "npm run build && node --test test/**/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@prisma/client": ">=4",
+    "express": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "@prisma/client": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.2"
+  }
+}
